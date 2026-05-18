@@ -1,0 +1,1056 @@
+<!doctype html>
+<html lang="sk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Príprava na skúšku - Manažment</title>
+  <style>
+    :root {
+      --bg: #f7f7fb;
+      --paper: #ffffff;
+      --ink: #1d2433;
+      --muted: #667085;
+      --line: #e4e7ec;
+      --accent: #284cff;
+      --accent-soft: #eef2ff;
+      --ok: #027a48;
+      --bad: #b42318;
+      --warn: #b54708;
+      --shadow: 0 18px 45px rgba(16,24,40,.08);
+      --radius: 22px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: radial-gradient(circle at top left, #edf2ff 0, transparent 34rem), var(--bg);
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      line-height: 1.55;
+    }
+    a { color: inherit; }
+    .layout { display: grid; grid-template-columns: 300px minmax(0, 1fr); min-height: 100vh; }
+    aside {
+      position: sticky; top: 0; height: 100vh; overflow: auto;
+      padding: 26px 20px; border-right: 1px solid var(--line); background: rgba(255,255,255,.72); backdrop-filter: blur(14px);
+    }
+    .brand { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; }
+    .logo { width: 42px; height: 42px; border-radius: 14px; background: linear-gradient(135deg, var(--accent), #8b5cf6); box-shadow: var(--shadow); }
+    .brand h1 { font-size: 18px; line-height: 1.15; margin: 0; }
+    .brand p { margin: 2px 0 0; color: var(--muted); font-size: 12px; }
+    .search { width: 100%; padding: 12px 14px; border: 1px solid var(--line); border-radius: 14px; outline: none; font-size: 14px; margin: 12px 0 16px; }
+    .search:focus { border-color: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); }
+    nav { display: grid; gap: 6px; }
+    nav a { text-decoration: none; color: #344054; padding: 9px 12px; border-radius: 12px; font-size: 14px; }
+    nav a:hover { background: var(--accent-soft); color: var(--accent); }
+    main { padding: 34px min(5vw, 60px) 80px; }
+    .hero {
+      background: linear-gradient(135deg, #101828, #27336b 55%, #5b2ec7);
+      color: white; border-radius: 32px; padding: 42px; box-shadow: var(--shadow); position: relative; overflow: hidden;
+    }
+    .hero:after { content: ""; position: absolute; width: 420px; height: 420px; border-radius: 50%; background: rgba(255,255,255,.12); right: -150px; top: -180px; }
+    .hero h2 { font-size: clamp(32px, 5vw, 58px); line-height: 1.02; margin: 0 0 16px; max-width: 900px; letter-spacing: -0.04em; }
+    .hero p { max-width: 880px; margin: 0; color: rgba(255,255,255,.84); font-size: 18px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+    button, .btn { border: 0; border-radius: 999px; padding: 10px 16px; cursor: pointer; font-weight: 650; font-size: 14px; }
+    .btn.primary { background: white; color: #182230; }
+    .btn.secondary { background: rgba(255,255,255,.14); color: white; border: 1px solid rgba(255,255,255,.28); }
+    .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin: 22px 0; }
+    .stat { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow); }
+    .stat strong { display: block; font-size: 28px; }
+    .stat span { color: var(--muted); font-size: 13px; }
+    .study-section, .panel { background: rgba(255,255,255,.92); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px; margin: 22px 0; box-shadow: var(--shadow); }
+    .section-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; border-bottom: 1px solid var(--line); padding-bottom: 14px; margin-bottom: 14px; }
+    .section-top h2 { margin: 0; font-size: 28px; letter-spacing: -0.02em; }
+    .section-top span { color: var(--accent); background: var(--accent-soft); border-radius: 999px; padding: 7px 12px; font-weight: 700; font-size: 13px; white-space: nowrap; }
+    .summary { font-size: 17px; color: #344054; margin-top: 0; }
+    .terms { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .term { border: 1px solid var(--line); border-radius: 16px; padding: 14px; background: #fff; }
+    .term strong { display: block; color: #101828; margin-bottom: 6px; }
+    .term span { color: #475467; font-size: 14px; }
+    .remember { background: #fffbeb; border: 1px solid #fedf89; border-radius: 16px; padding: 16px; margin-top: 16px; }
+    .remember h3 { margin: 0 0 8px; font-size: 18px; }
+    .remember ul { margin: 0; padding-left: 20px; }
+    .exam { margin-top: 14px; padding: 14px 16px; border-radius: 16px; background: #f0f9ff; border: 1px solid #b9e6fe; color: #0b4a6f; }
+    .diagram-card { margin-top: 16px; border: 1px solid var(--line); border-radius: 18px; padding: 16px; background: #fcfcfd; }
+    .diagram-card h4 { margin: 0 0 12px; }
+    .matrix { display: grid; grid-template-columns: .7fr 1fr 1fr; border: 1px solid #cdd5df; border-radius: 14px; overflow: hidden; }
+    .matrix > div { padding: 14px; border-right: 1px solid #cdd5df; border-bottom: 1px solid #cdd5df; min-height: 64px; display: flex; align-items: center; justify-content: center; text-align: center; font-weight: 650; background: white; }
+    .matrix > div:nth-child(3n) { border-right: 0; }
+    .matrix > div:nth-last-child(-n+3) { border-bottom: 0; }
+    .matrix .axis { background: var(--accent-soft); color: var(--accent); }
+    .matrix .vertical { color: #344054; background: #f2f4f7; }
+    .flash-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .flashcard { min-height: 128px; border-radius: 18px; border: 1px solid var(--line); background: white; color: var(--ink); padding: 18px; text-align: left; box-shadow: none; position: relative; white-space: normal; }
+    .flashcard .front { display: block; font-size: 18px; }
+    .flashcard .back { display: none; color: #475467; font-weight: 500; margin-top: 8px; }
+    .flashcard.flipped { background: #101828; color: white; }
+    .flashcard.flipped .back { display: block; color: rgba(255,255,255,.82); }
+    .flashcard.flipped .front { color: white; }
+    .quiz-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .quiz-card { background: white; border: 1px solid var(--line); border-radius: 18px; padding: 18px; }
+    .quiz-card h4 { margin: 0 0 12px; }
+    .options { display: grid; gap: 8px; }
+    .options button { border-radius: 12px; background: #f9fafb; border: 1px solid var(--line); text-align: left; font-weight: 550; color: #344054; white-space: normal; }
+    .options button.correct { background: #ecfdf3; border-color: #75e0a7; color: var(--ok); }
+    .options button.wrong { background: #fef3f2; border-color: #fda29b; color: var(--bad); }
+    .feedback { margin: 10px 0 0; font-weight: 700; }
+    details { margin-top: 10px; color: #475467; }
+    .open-list { columns: 2; column-gap: 32px; }
+    .open-list li { margin-bottom: 8px; break-inside: avoid; }
+    .cheat { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .cheat div { padding: 16px; border: 1px solid var(--line); border-radius: 16px; background: #fff; }
+    .cheat h4 { margin: 0 0 8px; }
+    .hidden { display: none !important; }
+    .footer { color: var(--muted); font-size: 13px; text-align: center; margin-top: 40px; }
+    @media (max-width: 980px) {
+      .layout { grid-template-columns: 1fr; }
+      aside { position: relative; height: auto; }
+      nav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .stats, .terms, .flash-grid, .quiz-grid, .cheat { grid-template-columns: 1fr; }
+      .hero { padding: 28px; }
+      .open-list { columns: 1; }
+    }
+    @media print {
+      body { background: white; }
+      aside, .hero-actions, .search, .quiz-card .options button, .btn { display: none !important; }
+      .layout { display: block; }
+      main { padding: 0; }
+      .hero, .study-section, .panel { box-shadow: none; border: 1px solid #ddd; break-inside: avoid; }
+      .hero { color: #111; background: white; }
+      .hero p { color: #333; }
+      .flashcard .back { display: block; }
+      .quiz-grid, .terms, .flash-grid, .cheat { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <aside>
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <div><h1>Manažment</h1><p>HTML príprava na skúšku</p></div>
+      </div>
+      <input class="search" id="search" placeholder="Hľadať pojem alebo tému..." oninput="filterContent()">
+      <nav><a href="#zaklady">1. Základy manažmentu</a>
+<a href="#teorie">2. Teórie a školy manažmentu</a>
+<a href="#funkcie">3. Manažérske funkcie, úrovne a schopnosti</a>
+<a href="#roly">4. Manažérske roly a manažment ako veda</a>
+<a href="#planovanie">5. Plánovanie, ciele a druhy plánov</a>
+<a href="#organizovanie">6. Organizovanie a organizačná diferenciácia</a>
+<a href="#struktury">7. Organizačné štruktúry</a>
+<a href="#aliancie_sbu">8. Strategická aliancia a SBU</a>
+<a href="#rozhodovanie">9. Rozhodovanie</a>
+<a href="#hr">10. Riadenie ľudských zdrojov</a>
+<a href="#vedenie">11. Ovplyvňovanie, vedenie a autorita</a>
+<a href="#timy">12. Tím, správanie a diagnostika jednotlivcov</a>
+<a href="#konflikty">13. Konflikt a jeho riešenie</a>
+<a href="#delegovanie">14. Delegovanie a riadenie času</a>
+<a href="#komunikacia">15. Komunikácia</a>
+<a href="#motivacia">16. Motivácia a motivačné teórie</a>
+<a href="#kontrola">17. Kontrola</a></nav>
+    </aside>
+    <main>
+      <header class="hero">
+        <h2>Príprava na skúšku z manažmentu</h2>
+        <p>Prehľad teórie, zapamätávacie body, interaktívne kartičky, testové otázky a otvorené otázky spracované podľa dodaného PDF súboru.</p>
+        <div class="hero-actions">
+          <a class="btn primary" href="#test">Spustiť test</a>
+          <a class="btn secondary" href="#karticky">Kartičky</a>
+          <button class="btn secondary" onclick="window.print()">Tlačiť / uložiť ako PDF</button>
+        </div>
+      </header>
+
+      <div class="stats">
+        <div class="stat"><strong>17</strong><span>tematických častí</span></div>
+        <div class="stat"><strong>47</strong><span>kartičiek na učenie</span></div>
+        <div class="stat"><strong>35</strong><span>testových otázok</span></div>
+        <div class="stat"><strong>37</strong><span>otvorených otázok</span></div>
+      </div>
+
+      <section class="panel" id="ako-sa-ucit">
+        <h2>Ako sa z toho učiť rýchlo</h2>
+        <div class="cheat">
+          <div><h4>1. Najprv definície</h4><p>Nauč sa presne pojmy: manažment, plán, organizovanie, rozhodovanie, delegovanie, komunikácia, kontrola.</p></div>
+          <div><h4>2. Potom zoznamy</h4><p>Najčastejšie sa pýtajú vymenovania: funkcie, školy, roly, druhy plánov, štruktúry, teórie motivácie.</p></div>
+          <div><h4>3. Porovnávacie otázky</h4><p>Priprav si rozdiely: centralizácia/decentralizácia, funkcionálna/objektová štruktúra, autokratický/demokratický/liberálny štýl.</p></div>
+          <div><h4>4. Skúšaj odpovedať nahlas</h4><p>Pri každej téme je „Skúškový typ“. Skús odpovedať 4-6 vetami po slovensky.</p></div>
+        </div>
+      </section>
+
+      
+    <section id="zaklady" class="study-section" data-title="1. Základy manažmentu">
+      <div class="section-top"><h2>1. Základy manažmentu</h2><span>str. 1-3</span></div>
+      <p class="summary">Manažment je jedna z najdôležitejších ľudských činností všade tam, kde ľudia spolupracujú za účelom dosiahnutia cieľa. V učive sa objavuje v troch významoch: proces, profesia a vedná disciplína.</p>
+      <div class="terms"><div class="term"><strong>Manažment ako proces</strong><span>tvorba a udržiavanie prostredia, v ktorom ľudia v skupinách účinne dosahujú ciele organizácie.</span></div>
+<div class="term"><strong>Manažment ako profesia</strong><span>praktická činnosť manažérov: vedenie ľudí, správa majetku, rozhodovanie a zodpovednosť za výsledky.</span></div>
+<div class="term"><strong>Manažment ako vedná disciplína</strong><span>skúma javy a procesy v ekonomických a spoločenských systémoch riadenia.</span></div>
+<div class="term"><strong>Koontz</strong><span>manažment je proces tvorby a udržiavania prostredia pre spoločnú prácu a dosahovanie cieľov.</span></div>
+<div class="term"><strong>AMA</strong><span>manažment je veda a umenie uskutočňovať zámery, viesť ľudí, spravovať majetok a akumulovať zisk.</span></div></div>
+      
+      <div class="remember"><h3>Zapamätaj si</h3><ul><li>Tri významy manažmentu: proces - profesia - vedná disciplína.</li><li>Pri definíciách si pamätaj slová: ciele, ľudia, organizácia, prostredie, vedenie.</li></ul></div>
+      <div class="exam"><strong>Skúškový typ:</strong> Typická otázka: Vymenujte tri základné významy manažmentu a stručne vysvetlite každý z nich.</div>
+    </section>
+    
+
+    <section id="teorie" class="study-section" data-title="2. Teórie a školy manažmentu">
+      <div class="section-top"><h2>2. Teórie a školy manažmentu</h2><span>str. 1-2</span></div>
+      <p class="summary">Hlavné prístupy k manažmentu sa delia na klasickú, behavioristickú, modernú a empirickú školu. Každá zdôrazňuje inú stránku riadenia.</p>
+      <div class="terms"><div class="term"><strong>Tradičná/klasická teória</strong><span>zahŕňa vedecké riadenie, procesný prístup a byrokratický prístup.</span></div>
+<div class="term"><strong>Taylorizmus</strong><span>zameriava sa na racionálnu prípravu a vykonávanie výrobných a obslužných procesov na najnižších úrovniach podniku.</span></div>
+<div class="term"><strong>Procesný prístup</strong><span>skúma organizáciu podľa činností a riadiacich funkcií.</span></div>
+<div class="term"><strong>Byrokratický prístup</strong><span>kladie dôraz na presné rozdelenie úloh, povinností a pravidiel v organizácii.</span></div>
+<div class="term"><strong>Behavioristická teória</strong><span>teória medziľudských vzťahov; zdôrazňuje ľudí, správanie, motiváciu a vzťahy.</span></div>
+<div class="term"><strong>Moderná teória</strong><span>hlavné smery: rozhodovací, matematický a systémový.</span></div>
+<div class="term"><strong>Empirická/pragmatická škola</strong><span>vychádza zo skúseností a praktických poznatkov z riadenia.</span></div></div>
+      
+      <div class="remember"><h3>Zapamätaj si</h3><ul><li>Klasická teória = racionalita, procesy, byrokracia.</li><li>Behavioristická = ľudia a vzťahy.</li><li>Moderná = rozhodovanie, matematika, systém.</li><li>Empirická = skúsenosti z praxe.</li></ul></div>
+      <div class="exam"><strong>Skúškový typ:</strong> Typická otázka: Rozdeľte hlavné školy manažmentu a uveďte, čím sa vyznačujú.</div>
+    </section>
+    
+
+    <section id="funkcie" class="study-section" data-title="3. Manažérske funkcie, úrovne a schopnosti">
+      <div class="section-top"><h2>3. Manažérske funkcie, úrovne a schopnosti</h2><span>str. 2-3</span></div>
+      <p class="summary">Manažér vykonáva funkcie riadenia, pôsobí na určitej úrovni organizácie a potrebuje rôzne schopnosti podľa charakteru práce.</p>
+      <div class="terms"><div class="term"><strong>5 manažérskych funkcií</strong><span>plánovanie, organizovanie, prikazovanie, koordinácia, kontrola.</span></div>
+<div class="term"><strong>Top manažéri</strong><span>vrcholoví manažéri; strategický stupeň v organizácii.</span></div>
+<div class="term"><strong>Manažéri strednej úrovne</strong><span>koordinujúci stupeň; prepájajú stratégiu s výkonom.</span></div>
+<div class="term"><strong>Prvostupňoví manažéri</strong><span>najnižší stupeň riadenia; priamo vedú pracovníkov.</span></div>
+<div class="term"><strong>Generalisti</strong><span>všeobecní manažéri so širšou zodpovednosťou.</span></div>
+<div class="term"><strong>Špecialisti</strong><span>funkčne špecializovaní manažéri.</span></div>
+<div class="term"><strong>Interpersonálne schopnosti</strong><span>kontakty s ľuďmi, vedenie a spolupráca.</span></div>
+<div class="term"><strong>Koncepčné schopnosti</strong><span>schopnosť chápať súvislosti, príčiny a výsledky v organizácii.</span></div>
+<div class="term"><strong>Diagnostické schopnosti</strong><span>rozpoznanie problému podľa symptómov.</span></div>
+<div class="term"><strong>Analytické schopnosti</strong><span>určenie kľúčových faktorov a ich vzťahov.</span></div>
+<div class="term"><strong>Odborné schopnosti</strong><span>schopnosti potrebné na špecializované odborné aktivity.</span></div></div>
+      
+      <div class="remember"><h3>Zapamätaj si</h3><ul><li>Funkcie sa často pýtajú v poradí: plánovanie - organizovanie - prikazovanie - koordinácia - kontrola.</li><li>Top = stratégia, stred = koordinácia, prvostupňový = výkon.</li></ul></div>
+      <div class="exam"><strong>Skúškový typ:</strong> Typická otázka: Vymenujte manažérske schopnosti a vysvetlite rozdiel medzi analytickou a diagnostickou schopnosťou.</div>
+    </section>
+    
+
+    <section id="roly" class="study-section" data-title="4. Manažérske roly a manažment ako veda">
+      <div class="section-top"><h2>4. Manažérske roly a manažment ako veda</h2><span>str. 3</span></div>
+      <p class="summary">Manažér vystupuje v rôznych rolách: pracuje s ľuďmi, s informáciami a s rozhodnutiami. Manažment ako vedecká disciplína má vlastný objekt skúmania a pojmový aparát.</p>
+      <div class="terms"><div class="term"><strong>Interpersonálne roly</strong><span>reprezentant, vodca, spojka.</span></div>
+<div class="term"><strong>Informačné roly</strong><span>monitor, rozširovateľ informácií, hovorca.</span></div>
+<div class="term"><strong>Rozhodovacie roly</strong><span>podnikateľ, riešiteľ porúch, alokátor zdrojov, vyjednávač.</span></div>
+<div class="term"><strong>Objekt skúmania manažmentu</strong><span>javy a procesy v ekonomických a spoločenských systémoch riadenia.</span></div>
+<div class="term"><strong>Pojmový aparát vlastný</strong><span>pojmy vytvorené pre potreby riadenia.</span></div>
+<div class="term"><strong>Pojmový aparát cudzí</strong><span>pojmy prevzaté z iných vedných disciplín.</span></div></div>
+      
+      <div class="remember"><h3>Zapamätaj si</h3><ul><li>Roly sa uč ako 3 skupiny: ľudia - informácie - rozhodnutia.</li><li>Rozhodovacie roly sú najdlhšia skupina: podnikateľ, riešiteľ porúch, alokátor zdrojov, vyjednávač.</li></ul></div>
+      <div class="exam"><strong>Skúškový typ:</strong> Typická otázka: Uveďte tri skupiny manažérskych rolí a ku každej priraďte príklady.</div>
+    </section>
+    
+
+    <section id="planovanie" class="study-section" data-title="5. Plánovanie, ciele a druhy plánov">
+      <div class="section-top"><h2>5. Plánovanie, ciele a druhy plánov</h2><span>str. 3-5</span></div>
+      <p class="summary">Plán je postup budúcich činností vhodne zoskupených na dosiahnutie cieľa. Pri plánovaní sa analyzuje situácia, stanovujú sa ciele, hľadajú alternatívy a plán sa spracuje do formálnej podoby.</p>
+      <div class="terms"><div class="term"><strong>Postup pri plánovaní</strong><span>1. analýza objektu riadenia, 2. stanovenie cieľov, 3. prognózovanie vývoja, 4. alternatívy, 5. hodnotenie alternatív, 6. formalizovaný plán, 7. odvodené plány.</span></div>
+<div class="term"><strong>SMART</strong><span>Specific, Measurable, Acceptable, Realistic, Time specific.</span></div>
+<div class="term"><strong>Finančné ciele</strong><span>rast výnosov, výška zárobkov, výška dividend, dosahovaná marža.</span></div>
+<div class="term"><strong>Strategické ciele</strong><span>väčší trhový podiel, vstup na nové teritóriá, vyššia kvalita produktov, zlepšenie imidžu firmy.</span></div>
+<div class="term"><strong>Podľa časového horizontu</strong><span>krátkodobé do 1 roka, strednodobé 3-5 rokov, dlhodobé viac ako 5 rokov.</span></div>
+<div class="term"><strong>Podľa hierarchickej úrovne</strong><span>strategické, taktické, operačné plány.</span></div>
+<div class="term"><strong>Podľa funkcionálnej oblasti</strong><span>výroby, odbytu, finančné, marketingové, personálne.</span></div>
+<div class="term"><strong>Charakter plánov</strong><span>poslanie, stratégia, taktiky, postupy, pravidlá, programy.</span></div></div>
+      
+      <div class="remember"><h3>Zapamätaj si</h3><ul><li>SMART sa pýta veľmi často. Vedieť rozšíriť každé písmeno.</li><li>Strategické plány = vrcholový stupeň; taktické = stredný; operačné = najnižší.</li></ul></div>
+      <div class="exam"><strong>Skúškový typ:</strong> Typická otázka: Vysvetlite zásadu SMART a uveďte príklad správne formulovaného cieľa.</div>
+    </section>
+    
+
+    <section id="organizovanie" class="study-section" data-title="6. Organizovanie a organizačná diferenciácia">
+      <div class="section-top"><h2>6. Organizovanie a organizačná diferenciácia</h2><span>str. 5</span></div>
+      <p class="summary">Organizovanie znamená vnášanie poriadku do sústavy, rozdelenie úloh a vytvorenie stabilných väzieb medzi prvkami organizácie.</p>
+      <div class="terms"><div class="term"><strong>Organizovanie</strong><span>štruktúrovanie väzieb medzi prvkami a určovanie úloh ľudí v čase a priestore.</span></div>
+<div class="term"><strong>Poslanie organizovania</strong><span>stanoviť úlohy ľudí, ktorí zabezpečujú činnosti potrebné na naplnenie cieľov organizácie.</span></div>
+<div class="term"><strong>Organizácia vo vecnom význame</strong><span>organizácia ako určitý objekt alebo inštitúcia.</span></div>
+<div class="term"><strong>Organizácia ako vlastnosť objektu</strong><span>miera usporiadanosti.</span></div>
+<div class="term"><strong>Organizácia ako vnútorné usporiadanie</strong><span>štruktúra prvkov a vzťahov.</span></div>
+<div class="term"><strong>Organizácia v aktívnom význame</strong><span>proces organizovania.</span></div>
+<div class="term"><strong>Organizačná diferenciácia</strong><span>celková úloha sa rozčlení a útvary sú zodpovedné za zverené činnosti.</span></div>
+<div class="term"><strong>Vertikálna diferenciácia</strong><span>vertikálna deľba práce; vytvára hierarchiu a počet stupňov riadenia.</span></div>
+<div class="term"><strong>Horizontálna diferenciácia</strong><span>horizontálna deľba práce; súvisí s rozpätím riadenia.</span></div>
+<div class="term"><strong>OSCAR</strong><span>Objectives, Specialization, Coordination, Authority, Responsibility.</span></div></div>
+      
+      <div class="remember"><h3>Zapamätaj si</h3><ul><li>Vertikálna = hore/dole, hierarchia.</li><li>Horizontálna = vedľa seba, rozpätie riadenia.</li><li>OSCAR: ciele - špecializácia - koordinácia - právomoc - zodpovednosť.</li></ul></div>
+      <div class="exam"><strong>Skúškový typ:</strong> Typická otázka: Rozlíšte vertikálnu a horizontálnu diferenciáciu činností.</div>
+    </section>
+    
+
+    <section id="struktury" class="study-section" data-title="7. Organizačné štruktúry">
+      <div class="section-top"><h2>7. Organizačné štruktúry</h2><span>str. 5-10</span></div>
+      <p class="summary">Organizačná štruktúra je „kostra“ organizácie. Člení sa podľa združovania činností, rozhodovacej právomoci, konfigurácie, centralizácie, formalizácie a časového trvania.</p>
+      <div class="terms"><div class="term"><strong>Kritériá členenia OŠ</strong><span>združovanie činností, rozhodovacia právomoc, konfigurácia, deľba právomoci, formalizácia, časové trvanie.</span></div>
+<div class="term"><strong>Funkcionálna štruktúra</strong><span>združuje činnosti podľa funkcií; výhody: špecializácia, jednotné riadenie, menej duplicít; nevýhody: slabšia koordinácia, pomalšia adaptácia.</span></div>
+<div class="term"><strong>Objektová štruktúra</strong><span>združuje podľa objektu, produktu, zákazníka alebo územia; výhody: rýchlejšia reakcia, decentralizácia; nevýhody: duplicity, vyššie nároky na komplexné riadenie.</span></div>
+<div class="term"><strong>Projektová štruktúra</strong><span>dočasné zoskupenie špecialistov okolo projektu; výhoda je koncentrácia na projekt, nevýhoda je náročná koordinácia a umiestnenie ľudí po skončení.</span></div>
+<div class="term"><strong>Maticová štruktúra</strong><span>spája funkčné a projektové vzťahy; môže prinášať konflikty právomocí.</span></div>
+<div class="term"><strong>Líniová štruktúra</strong><span>jasná podriadenosť a zodpovednosť za výsledky.</span></div>
+<div class="term"><strong>Štábne útvary</strong><span>poradenská, servisná a konzultačná činnosť.</span></div>
+<div class="term"><strong>Líniovo-štábna štruktúra</strong><span>spája jednotu riadenia s odbornou podporou štábu.</span></div>
+<div class="term"><strong>Široká OŠ</strong><span>menej úrovní, väčšie rozpätie riadenia; vyžaduje kvalitných manažérov.</span></div>
+<div class="term"><strong>Vysoká OŠ</strong><span>viac úrovní, tesné vedenie a kontrola; nevýhoda sú vyššie náklady a dlhšie cesty.</span></div>
+<div class="term"><strong>Centralizácia</strong><span>rozhodovanie sústredené vyššie; výhody: menej duplicít; nevýhody: dlhšie komunikačné cesty a byrokracia.</span></div>
+<div class="term"><strong>Decentralizácia</strong><span>právomoci sa prenášajú nižšie; výhody: iniciatíva a rýchle informácie; nevýhody: duplicity a odstredivé tendencie.</span></div>
+<div class="term"><strong>Formálne a neformálne štruktúry</strong><span>formálne sú oficiálne stanovené, neformálne vznikajú prirodzene medzi ľuďmi.</span></div>
+<div class="term"><strong>Dočasné a trvalé štruktúry</strong><span>členenie podľa časového hľadiska.</span></div></div>
+      
+      <div class="remember"><h3>Zapamätaj si</h3><ul><li>Funkcionálna = podľa funkcií. Objektová = podľa produktu/zákazníka/územia. Projektová = okolo projektu. Maticová = dvojitá väzba.</li><li>Centralizácia = rozhoduje vrch. Decentralizácia = rozhoduje nižší stupeň.</li></ul></div>
+      <div class="exam"><strong>Skúškový typ:</strong> Typická otázka: Porovnajte funkcionálnu a objektovú organizačnú štruktúru z hľadiska výhod a nevýhod.</div>
+    </section>
+    
+
+    <section id="aliancie_sbu" class="study-section" data-title="8. Strategická aliancia a SBU">
+      <div class="section-top"><h2>8. Strategická aliancia a SBU</h2><span>str. 10</span></div>
+      <p class="summary">Strategická aliancia je spolupráca, ktorá má posilniť podnikateľskú pozíciu, získať znalosti a dosiahnuť synergiu. SBU je strategická podnikateľská jednotka s vlastným poslaním, konkurentmi, plánom a zdrojmi.</p>
+      <div class="terms"><div class="term"><strong>Dôvody strategickej aliancie</strong><span>posilnenie podnikateľskej pozície, získanie profesionálnych znalostí, dosiahnutie synergie.</span></div>
+<div class="term"><strong>SBU - vlastné poslanie</strong><span>každá jednotka musí mať jasné poslanie.</span></div>
+<div class="term"><strong>SBU - konkurenti</strong><span>musí mať definovanú skupinu konkurentov.</span></div>
+<div class="term"><strong>SBU - plán a zdroje</strong><span>má vlastný integrovaný plán a samostatné riadenie zdrojov.</span></div>
+<div class="term"><strong>SBU - veľkosť</strong><span>musí mať vhodnú veľkosť.</span></div></div>
+      
+      <div class="remember"><h3>Zapamätaj si</h3><ul><li>SBU = vlastné poslanie, konkurenti, plán, zdroje, veľkosť.</li><li>Synergia = spoločný výsledok je vyšší než jednoduchý súčet častí.</li></ul></div>
+      <div class="exam"><strong>Skúškový typ:</strong> Typická otázka: Aké kritériá musí spĺňať SBU?</div>
+    </section>
+    
+
+    <section id="rozhodovanie" class="study-section" data-title="9. Rozhodovanie">
+      <div class="section-top"><h2>9. Rozhodovanie</h2><span>str. 10-11</span></div>
+      <p class="summary">Rozhodovanie je proces výberu optimálnej a realizovateľnej alternatívy z možných alternatív konania. Rozhodovací proces má viac fáz a používa kritériá, varianty a pravidlá.</p>
+      <div class="terms"><div class="term"><strong>Rozhodovanie</strong><span>výber optimálnej a realizovateľnej alternatívy.</span></div>
+<div class="term"><strong>Rozhodovací proces</strong><span>etapovitý proces voľby, posúdenia alternatív a výberu najvhodnejšieho riešenia.</span></div>
+<div class="term"><strong>Fázy rozhodovacieho procesu</strong><span>diagnosticko-poznávacia, analyticko-syntetická, optimálne riešiaca, realizačne overovacia.</span></div>
+<div class="term"><strong>Subjekt rozhodovania</strong><span>vykonávatelia činností v rozhodovacom procese.</span></div>
+<div class="term"><strong>Objekt rozhodovania</strong><span>riešený problém rozhodovania.</span></div>
+<div class="term"><strong>Problém rozhodovania</strong><span>problém s variantnou možnosťou riešenia.</span></div>
+<div class="term"><strong>Ciele rozhodovania</strong><span>východisko celého rozhodovacieho procesu.</span></div>
+<div class="term"><strong>Varianty rozhodovania</strong><span>trajektórie vedúce k dosiahnutiu cieľa.</span></div>
+<div class="term"><strong>Kritériá rozhodovania</strong><span>hľadisko na posúdenie plnenia cieľov.</span></div>
+<div class="term"><strong>Pravidlá rozhodovania</strong><span>spôsob spracovania informácií v rozhodnutí.</span></div>
+<div class="term"><strong>Štýly rozhodovania</strong><span>direktívny, analytický, koncepčný, behaviorálny.</span></div>
+<div class="term"><strong>Komplexný postup</strong><span>formulácia problému, ciele, varianty, prognóza dôsledkov, hodnotenie, prijatie rozhodnutia, konečná formulácia.</span></div></div>
+      
+      <div class="remember"><h3>Zapamätaj si</h3><ul><li>Rozhodovanie = výber z alternatív.</li><li>Najprv problém a ciele, potom varianty, následky, hodnotenie a rozhodnutie.</li></ul></div>
+      <div class="exam"><strong>Skúškový typ:</strong> Typická otázka: Vymenujte kroky komplexného postupu pri rozhodovaní.</div>
+    </section>
+    
+
+    <section id="hr" class="study-section" data-title="10. Riadenie ľudských zdrojov">
+      <div class="section-top"><h2>10. Riadenie ľudských zdrojov</h2><span>str. 12</span></div>
+      <p class="summary">Riadenie ľudských zdrojov zabezpečuje prácu s ľuďmi v organizácii: nábor, výber, hodnotenie, vzdelávanie, motiváciu, plánovanie a analýzu práce.</p>
+      <div class="terms"><div class="term"><strong>Ciele RLZ podľa Sojku</strong><span>spoločenský, organizačný, funkčný, osobný cieľ.</span></div>
+<div class="term"><strong>Základné funkcie RLZ</strong><span>nábor, výber, prijímanie, adaptácia, hodnotenie, vzdelávanie, analýza práce, motivácia, dizajn pracovísk, plánovanie ľudských zdrojov.</span></div>
+<div class="term"><strong>Útvar RLZ</strong><span>špecializované pracovisko na koncepčné, metodicko-poradenské, operatívne, evidenčné a rozborové práce.</span></div>
+<div class="term"><strong>Externé zdroje</strong><span>nezamestnaní, absolventi škôl, zamestnanci iných organizácií.</span></div>
+<div class="term"><strong>Doplnkové zdroje</strong><span>ženy v domácnosti, dôchodcovia, študenti.</span></div>
+<div class="term"><strong>Metódy vyhľadávania</strong><span>prichádzajúci, písatelia, odporúčanie zamestnancov, inzercia, úrady práce, personálne agentúry, školy, vládne programy, bývalí zamestnanci, deň otvorených dverí.</span></div>
+<div class="term"><strong>Pracovná zmluva</strong><span>musí obsahovať názov pracovného miesta, deň nástupu, miesto výkonu práce a výšku platu.</span></div></div>
+      
+      <div class="remember"><h3>Zapamätaj si</h3><ul><li>RLZ = práca s ľuďmi od náboru po rozvoj a hodnotenie.</li><li>Pracovná zmluva bez podstatných náležitostí je neplatná.</li></ul></div>
+      <div class="exam"><strong>Skúškový typ:</strong> Typická otázka: Vymenujte základné funkcie riadenia ľudských zdrojov.</div>
+    </section>
+    
+
+    <section id="vedenie" class="study-section" data-title="11. Ovplyvňovanie, vedenie a autorita">
+      <div class="section-top"><h2>11. Ovplyvňovanie, vedenie a autorita</h2><span>str. 13-15</span></div>
+      <p class="summary">Ovplyvňovanie zahŕňa vedenie, motivovanie a komunikáciu. Vedenie je proces usmerňovania ľudí, aby dobrovoľne a ochotne prispievali k dosahovaniu skupinových cieľov.</p>
+      <div class="terms"><div class="term"><strong>Ovplyvňovanie</strong><span>vlastné vedenie, motivovanie, komunikácia.</span></div>
+<div class="term"><strong>Vedúci subjekt</strong><span>nadriadený/riadiaci pracovník s osobnostnými a kvalifikačnými predpokladmi a zodpovednosťou.</span></div>
+<div class="term"><strong>Autorita</strong><span>vážnosť, dôvera, vplyv, uznanie a rešpektovanie vedúceho podriadenými.</span></div>
+<div class="term"><strong>Formálna autorita</strong><span>vyplýva z funkcie a právomoci.</span></div>
+<div class="term"><strong>Odborná autorita</strong><span>vyplýva z odbornosti a znalostí.</span></div>
+<div class="term"><strong>Neformálna autorita</strong><span>môže byť morálna alebo charizmatická.</span></div>
+<div class="term"><strong>Vedený objekt</strong><span>podriadení, ktorí plnia požadované činnosti.</span></div>
+<div class="term"><strong>Dimenzie vedenia ľudí</strong><span>komunikačná, interakčná, percepčná.</span></div>
+<div class="term"><strong>Teórie vedenia</strong><span>teória znakov, behaviorálne teórie, situačné teórie, teórie nového vedenia, integrovaný model vedenia.</span></div>
+<div class="term"><strong>Autokratický štýl</strong><span>vedúci vydáva príkazy.</span></div>
+<div class="term"><strong>Demokratický štýl</strong><span>otvorený a konzultatívny prístup.</span></div>
+<div class="term"><strong>Liberálny štýl</strong><span>vedúci vystupuje skôr ako vonkajší predstaviteľ kolektívu.</span></div>
+<div class="term"><strong>Likert 4S</strong><span>exploatačne-autoritatívny, benevolentne-autoritatívny, konzultatívny, participačný skupinový manažment.</span></div>
+<div class="term"><strong>Manažérska mriežka</strong><span>typy 9,9; 9,1; 5,5; 1,9; 1,1 podľa záujmu o ľudí a výrobu.</span></div></div>
+      
+      <div class="remember"><h3>Zapamätaj si</h3><ul><li>Autorita: formálna - odborná - neformálna.</li><li>Štýly podľa právomoci: autokratický - demokratický - liberálny.</li><li>Mriežka 9,9 = najlepší tímový/efektívny typ.</li></ul></div>
+      <div class="exam"><strong>Skúškový typ:</strong> Typická otázka: Porovnajte autokratický, demokratický a liberálny štýl vedenia.</div>
+    </section>
+    
+
+    <section id="timy" class="study-section" data-title="12. Tím, správanie a diagnostika jednotlivcov">
+      <div class="section-top"><h2>12. Tím, správanie a diagnostika jednotlivcov</h2><span>str. 15-17</span></div>
+      <p class="summary">V organizácii sa objavujú rôzne vzťahové správania, konflikty a tímové roly. Dôležitá je diagnostika jednotlivcov podľa schopností a postojov.</p>
+      <div class="terms"><div class="term"><strong>Primárne praktiky úspešnej firmy</strong><span>stratégia, štruktúra, operatívne riadenie, podniková kultúra.</span></div>
+<div class="term"><strong>Vzťahové správanie</strong><span>súťaženie, spolupráca, obetavé správanie, deštrukčné správanie, pasivita.</span></div>
+<div class="term"><strong>Stratégie diverzity</strong><span>prehliadanie, potieranie, súžitie, synergia.</span></div>
+<div class="term"><strong>Vývoj skupiny</strong><span>bez konfliktov = stagnácia; konflikty neriešené = revolúcia; konflikty riešené = evolúcia.</span></div>
+<div class="term"><strong>Konvergentné problémy</strong><span>postup je známy, ide o správnu aplikáciu.</span></div>
+<div class="term"><strong>Divergentné problémy</strong><span>treba nájsť originálny postup aj riešenie.</span></div>
+<div class="term"><strong>Tímové roly podľa Plamínka</strong><span>líder, mysliteľ, režisér, hýbateľ, diktátor, procesný špecialista, doťahovateľ, vecný špecialista.</span></div>
+<div class="term"><strong>Schopnosti</strong><span>znalosti a skúsenosti človeka.</span></div>
+<div class="term"><strong>Postoje</strong><span>miera ochoty a lojality človeka.</span></div>
+<div class="term"><strong>Vlastnosti</strong><span>súbor vlastností, ktoré nie je účelné meniť.</span></div></div>
+      
+        <div class="diagram-card">
+          <h4>Mriežka schopnosti × postoje</h4>
+          <div class="matrix">
+            <div></div><div class="axis">Postoje nepriaznivé</div><div class="axis">Postoje priaznivé</div>
+            <div class="axis vertical">Schopnosti dostatočné</div><div>Schopný, ale neochotný</div><div>Schopný a ochotný</div>
+            <div class="axis vertical">Schopnosti nedostatočné</div><div>Neschopný a neochotný</div><div>Neschopný, ale ochotný</div>
+          </div>
+        </div>
+        
+      <div class="remember"><h3>Zapamätaj si</h3><ul><li>Schopnosti = vie/ne vie. Postoje = chce/nechce.</li><li>Konflikty existujú a riešia sa = evolúcia.</li></ul></div>
+      <div class="exam"><strong>Skúškový typ:</strong> Typická otázka: Vysvetlite mriežku schopností a postojov pri diagnostike jednotlivcov.</div>
+    </section>
+    
+
+    <section id="konflikty" class="study-section" data-title="13. Konflikt a jeho riešenie">
+      <div class="section-top"><h2>13. Konflikt a jeho riešenie</h2><span>str. 17-18</span></div>
+      <p class="summary">Konflikt je rozdiel medzi štruktúrou a činnosťou. Môže vzniknúť pre zdroje, moc, autonómiu, osobné problémy alebo rozdelenie na subjednotky.</p>
+      <div class="terms"><div class="term"><strong>Príčiny konfliktu</strong><span>rozdelenie do subjednotiek, súťaž o nedostatkové zdroje, súťaženie o moc a vplyv, boj o autonómiu, osobné problémy.</span></div>
+<div class="term"><strong>Predchádzanie konfliktu</strong><span>atmosféra spolupráce, pohotová reakcia na problémy kultúry a štruktúry, miernenie nezdravej konkurencie, podporovanie zdravých rozdielov.</span></div>
+<div class="term"><strong>Riešenie konfliktu</strong><span>zanedbávanie, presviedčanie, koalície, donútenie, rozsúdenie, odvolanie, sprostredkovanie, konfrontačné stretnutia, identifikácia spoločných cieľov.</span></div></div>
+      
+      <div class="remember"><h3>Zapamätaj si</h3><ul><li>Konflikt nemusí byť vždy zlý. Ak sa rieši, môže viesť k evolúcii skupiny.</li><li>Pri skúške odlíš predchádzanie konfliktu a metódy riešenia konfliktu.</li></ul></div>
+      <div class="exam"><strong>Skúškový typ:</strong> Typická otázka: Vymenujte príčiny konfliktov v organizácii a metódy ich riešenia.</div>
+    </section>
+    
+
+    <section id="delegovanie" class="study-section" data-title="14. Delegovanie a riadenie času">
+      <div class="section-top"><h2>14. Delegovanie a riadenie času</h2><span>str. 18-19</span></div>
+      <p class="summary">Delegovanie znamená poveriť niekoho zastupovaním alebo prenesením úloh. Nie je to zbavenie sa zodpovednosti ani strata kontroly.</p>
+      <div class="terms"><div class="term"><strong>Delegovanie</strong><span>poveriť niekoho zastupovaním alebo prenesením úloh.</span></div>
+<div class="term"><strong>Dôvody delegovania</strong><span>vedúci nemôže stihnúť všetko, má dohliadať a zodpovedať, podriadení sa učia, rastie spokojnosť, lepšie hodnotenie zamestnanca.</span></div>
+<div class="term"><strong>Nie je delegovanie</strong><span>zbavenie sa zodpovednosti, zrieknutie sa právomocí, strata kontroly, vyhýbanie sa rozhodovaniu.</span></div>
+<div class="term"><strong>Techniky času</strong><span>pohľad z helikoptéry, Paretovo pravidlo, Eisenhowerov princíp, ABC analýza, slonia technika, delegovanie.</span></div>
+<div class="term"><strong>Paretovo pravidlo</strong><span>pomer 80:20.</span></div>
+<div class="term"><strong>Eisenhowerov princíp</strong><span>naliehavé a dôležité; nenaliehavé a dôležité; naliehavé a nedôležité; nenaliehavé a nedôležité.</span></div>
+<div class="term"><strong>ABC analýza</strong><span>A = veľmi významné, B = delegovateľné, C = najmenej dôležité.</span></div>
+<div class="term"><strong>Zlodeji času</strong><span>telefón, návštevníci, odkladanie, zbytočné papiere, pracovný stôl, strach povedať nie, predimenzované porady, chýbajúca sebadisciplína.</span></div>
+<div class="term"><strong>Povedať nie</strong><span>agresívne, bojazlivo alebo asertívne.</span></div></div>
+      
+        <div class="diagram-card">
+          <h4>Eisenhowerov princíp</h4>
+          <div class="matrix eisen">
+            <div></div><div class="axis">Dôležité</div><div class="axis">Nedôležité</div>
+            <div class="axis vertical">Naliehavé</div><div>Urobiť hneď</div><div>Delegovať / riešiť rýchlo</div>
+            <div class="axis vertical">Nenaliehavé</div><div>Naplánovať</div><div>Obmedziť alebo odstrániť</div>
+          </div>
+        </div>
+        
+      <div class="remember"><h3>Zapamätaj si</h3><ul><li>Delegujem úlohu, nie zodpovednosť.</li><li>Eisenhower: dôležitosť × naliehavosť.</li><li>ABC: A najdôležitejšie, B delegovať, C najmenej dôležité.</li></ul></div>
+      <div class="exam"><strong>Skúškový typ:</strong> Typická otázka: Vysvetlite Eisenhowerov princíp a Paretovo pravidlo.</div>
+    </section>
+    
+
+    <section id="komunikacia" class="study-section" data-title="15. Komunikácia">
+      <div class="section-top"><h2>15. Komunikácia</h2><span>str. 19</span></div>
+      <p class="summary">Komunikácia je proces výmeny informácií medzi dvoma systémami s cieľom dosiahnuť súčinnosť, dorozumenie a žiaduce správanie.</p>
+      <div class="terms"><div class="term"><strong>Definícia komunikácie</strong><span>proces výmeny informácií medzi dvoma systémami/organizmami.</span></div>
+<div class="term"><strong>Metódy komunikácie vedúceho</strong><span>písomne, telefonicky, poradou, individuálnym rozhovorom.</span></div>
+<div class="term"><strong>Priama vertikálna komunikácia</strong><span>komunikácia zhora nadol.</span></div>
+<div class="term"><strong>Spätnoväzbová vertikálna komunikácia</strong><span>komunikácia zdola nahor.</span></div>
+<div class="term"><strong>Horizontálna komunikácia</strong><span>medzi útvarmi alebo pracovníkmi na rovnakej úrovni.</span></div>
+<div class="term"><strong>Diagonálna komunikácia</strong><span>naprieč úrovňami a útvarmi.</span></div>
+<div class="term"><strong>Vstupná a výstupná komunikácia</strong><span>komunikácia smerom do organizácie a z organizácie.</span></div></div>
+      
+      <div class="remember"><h3>Zapamätaj si</h3><ul><li>Metódy komunikácie: písomne - telefonicky - poradou - individuálnym rozhovorom.</li><li>Vertikálna má smer hore/dole, horizontálna je na rovnakej úrovni.</li></ul></div>
+      <div class="exam"><strong>Skúškový typ:</strong> Typická otázka: Vymenujte druhy komunikácie v organizáciách.</div>
+    </section>
+    
+
+    <section id="motivacia" class="study-section" data-title="16. Motivácia a motivačné teórie">
+      <div class="section-top"><h2>16. Motivácia a motivačné teórie</h2><span>str. 19-21</span></div>
+      <p class="summary">Motivačné teórie sa delia na teórie potrieb a procesné teórie motivácie. Teórie potrieb skúmajú, čo ľudí motivuje; procesné teórie skúmajú, ako motivácia vzniká a funguje.</p>
+      <div class="terms"><div class="term"><strong>Dve kategórie motivácie</strong><span>teórie potrieb a procesné motivačné teórie.</span></div>
+<div class="term"><strong>Maslow</strong><span>fyziologické potreby, bezpečie, sociálne potreby, uznanie, sebarealizácia.</span></div>
+<div class="term"><strong>Alderfer ERG</strong><span>existencia, harmonické vzťahy, rast.</span></div>
+<div class="term"><strong>Herzberg</strong><span>dvojfaktorová teória: motivátory a hygienické faktory.</span></div>
+<div class="term"><strong>Motivátory</strong><span>úspech, uznanie, samotná práca, zodpovednosť, postup, osobný rast.</span></div>
+<div class="term"><strong>Hygienické faktory</strong><span>systém manažmentu, kontrola, vzťahy s vedúcim, pracovné podmienky, zárobok, vzťahy so spolupracovníkmi.</span></div>
+<div class="term"><strong>McClelland</strong><span>potreba moci, spolupatričnosti a úspechu.</span></div>
+<div class="term"><strong>Procesné teórie</strong><span>teória ekvity, teória očakávania, teória posilnenia.</span></div>
+<div class="term"><strong>Teória ekvity</strong><span>sebahodnotenie, hodnotenie iného, porovnanie, vznik pocitov spravodlivosti.</span></div>
+<div class="term"><strong>Teória posilnenia</strong><span>pozitívne posilnenie, negatívne posilnenie, utlmenie aktivity, trest.</span></div>
+<div class="term"><strong>Teória X a Y</strong><span>X je pesimistická, statická a strnulá; Y je dynamická a pružná.</span></div></div>
+      
+      <div class="remember"><h3>Zapamätaj si</h3><ul><li>Maslow = 5 stupňov potrieb.</li><li>Herzberg: motivátory zvyšujú spokojnosť, hygienické faktory odstraňujú nespokojnosť.</li><li>McClelland = moc, spolupatričnosť, úspech.</li></ul></div>
+      <div class="exam"><strong>Skúškový typ:</strong> Typická otázka: Porovnajte Maslowovu a Herzbergovu teóriu motivácie.</div>
+    </section>
+    
+
+    <section id="kontrola" class="study-section" data-title="17. Kontrola">
+      <div class="section-top"><h2>17. Kontrola</h2><span>str. 21-22</span></div>
+      <p class="summary">Kontrola sleduje, či sa činnosti a výsledky zhodujú s cieľmi, normami a predpismi. Musí mať subjekt, objekt, kontrolované charakteristiky, metódu, vstupy a výstupy.</p>
+      <div class="terms"><div class="term"><strong>Podľa funkčného hľadiska</strong><span>finančná, výrobná, technická, personálna a ďalšie.</span></div>
+<div class="term"><strong>Podľa pravidelnosti</strong><span>pravidelná a nepravidelná.</span></div>
+<div class="term"><strong>Podľa vzťahu subjektu a objektu</strong><span>vnútorná a vonkajšia.</span></div>
+<div class="term"><strong>Podľa etapy procesu</strong><span>preventívna, priebežná, následná.</span></div>
+<div class="term"><strong>Podľa predmetu skúmania</strong><span>kontrola plnenia príkazov, priebehu dejov a postupov, ľudského faktora.</span></div>
+<div class="term"><strong>Subjekt kontroly</strong><span>kto má kontrolu vykonať.</span></div>
+<div class="term"><strong>Objekt kontroly</strong><span>čo je potrebné kontrolovať.</span></div>
+<div class="term"><strong>Kontrolované charakteristiky</strong><span>kontrolné body, na ktoré sa kontrola zameriava.</span></div>
+<div class="term"><strong>Metóda kontroly</strong><span>rozsah, spôsob vykonania, použité prostriedky, zaznamenávanie výsledkov.</span></div>
+<div class="term"><strong>Vstupné informácie</strong><span>normy, predpisy, štandardy, výkazy.</span></div>
+<div class="term"><strong>Výstupné informácie</strong><span>spracovanie a prezentovanie výsledkov kontroly.</span></div>
+<div class="term"><strong>Typy kontrolovaných charakteristík</strong><span>naturálne, nákladové, kapitálové, príjmové, programové, ciele ako kontrolné body.</span></div></div>
+      
+      <div class="remember"><h3>Zapamätaj si</h3><ul><li>Preventívna = pred procesom/vstupy, priebežná = počas procesu, následná = po výsledku.</li><li>Pri kontrole vždy: kto, čo, podľa čoho, ako, s akými vstupmi a výstupmi.</li></ul></div>
+      <div class="exam"><strong>Skúškový typ:</strong> Typická otázka: Rozdeľte kontrolu podľa etapy procesu a vysvetlite jednotlivé druhy.</div>
+    </section>
+    
+
+      <section class="panel" id="tahak">
+        <h2>Rýchly ťahák pred skúškou</h2>
+        <div class="cheat">
+          <div><h4>Manažérske funkcie</h4><p>Plánovanie - organizovanie - prikazovanie - koordinácia - kontrola.</p></div>
+          <div><h4>SMART</h4><p>Specific - Measurable - Acceptable - Realistic - Time specific.</p></div>
+          <div><h4>Roly manažéra</h4><p>Interpersonálne: reprezentant, vodca, spojka. Informačné: monitor, rozširovateľ, hovorca. Rozhodovacie: podnikateľ, riešiteľ porúch, alokátor zdrojov, vyjednávač.</p></div>
+          <div><h4>Organizačné štruktúry</h4><p>Funkcionálne, objektové, projektové, maticové, líniové, funkčné, líniovo-štábne, široké, vysoké, centralizované, decentralizované.</p></div>
+          <div><h4>Rozhodovanie</h4><p>Problém - ciele - varianty - dôsledky - hodnotenie - rozhodnutie - formulácia.</p></div>
+          <div><h4>Motivácia</h4><p>Maslow, Alderfer ERG, Herzberg, McClelland, ekvita, očakávanie, posilnenie, X a Y.</p></div>
+          <div><h4>Čas</h4><p>Pareto 80:20, Eisenhower, ABC, slonia technika, delegovanie.</p></div>
+          <div><h4>Kontrola</h4><p>Preventívna - priebežná - následná. Vždy urči subjekt, objekt, metódu, vstupy a výstupy.</p></div>
+        </div>
+      </section>
+
+      <section class="panel" id="karticky">
+        <h2>Interaktívne kartičky</h2>
+        <p class="summary">Klikni na kartičku a zobrazí sa vysvetlenie.</p>
+        <div class="flash-grid" id="flashcards"><button class="flashcard" onclick="flipCard(this)"><span class="front">Manažment</span><span class="back">Proces tvorby a udržiavania prostredia, v ktorom ľudia v skupinách dosahujú ciele organizácie.</span></button>
+<button class="flashcard" onclick="flipCard(this)"><span class="front">Tri významy manažmentu</span><span class="back">Proces, profesia, vedná disciplína.</span></button>
+<button class="flashcard" onclick="flipCard(this)"><span class="front">Taylorizmus</span><span class="back">Vedecké riadenie zamerané na racionalizáciu práce na najnižších úrovniach.</span></button>
+<button class="flashcard" onclick="flipCard(this)"><span class="front">Behavioristická teória</span><span class="back">Teória medziľudských vzťahov, dôraz na ľudí a ich správanie.</span></button>
+<button class="flashcard" onclick="flipCard(this)"><span class="front">Moderná teória manažmentu</span><span class="back">Rozhodovací, matematický a systémový smer.</span></button>
+<button class="flashcard" onclick="flipCard(this)"><span class="front">5 manažérskych funkcií</span><span class="back">Plánovanie, organizovanie, prikazovanie, koordinácia, kontrola.</span></button>
+<button class="flashcard" onclick="flipCard(this)"><span class="front">Top manažéri</span><span class="back">Vrcholoví manažéri na strategickom stupni.</span></button>
+<button class="flashcard" onclick="flipCard(this)"><span class="front">Interpersonálne schopnosti</span><span class="back">Schopnosti potrebné pre kontakty s ľuďmi.</span></button>
+<button class="flashcard" onclick="flipCard(this)"><span class="front">Koncepčné schopnosti</span><span class="back">Schopnosť chápať súvislosti v celej organizácii.</span></button>
+<button class="flashcard" onclick="flipCard(this)"><span class="front">Diagnostické schopnosti</span><span class="back">Schopnosť rozpoznať problém podľa symptómov.</span></button>
+<button class="flashcard" onclick="flipCard(this)"><span class="front">Analytické schopnosti</span><span class="back">Schopnosť určiť kľúčové faktory situácie a ich vzťahy.</span></button>
+<button class="flashcard" onclick="flipCard(this)"><span class="front">Manažérske roly</span><span class="back">Interpersonálne, informačné a rozhodovacie.</span></button>
+<button class="flashcard" onclick="flipCard(this)"><span class="front">Plán</span><span class="back">Postup budúcich činností na dosiahnutie cieľa.</span></button>
+<button class="flashcard" onclick="flipCard(this)"><span class="front">SMART</span><span class="back">Specific, Measurable, Acceptable, Realistic, Time specific.</span></button>
+<button class="flashcard" onclick="flipCard(this)"><span class="front">Strategický plán</span><span class="back">Plán na vrcholovej úrovni riadenia.</span></button>
+<button class="flashcard" onclick="flipCard(this)"><span class="front">Operačný plán</span><span class="back">Plán na najnižšom stupni riadenia.</span></button>
+<button class="flashcard" onclick="flipCard(this)"><span class="front">Organizovanie</span><span class="back">Vnášanie poriadku a štruktúrovanie väzieb v organizácii.</span></button>
+<button class="flashcard" onclick="flipCard(this)"><span class="front">Vertikálna diferenciácia</span><span class="back">Delba práce vytvárajúca hierarchiu a stupne riadenia.</span></button>
+<button class="flashcard" onclick="flipCard(this)"><span class="front">Horizontálna diferenciácia</span><span class="back">Delba práce súvisiaca s rozpätím riadenia.</span></button>
+<button class="flashcard" onclick="flipCard(this)"><span class="front">OSCAR</span><span class="back">Objectives, Specialization, Coordination, Authority, Responsibility.</span></button>
+<button class="flashcard" onclick="flipCard(this)"><span class="front">Funkcionálna štruktúra</span><span class="back">Štruktúra podľa funkcií, vysoká špecializácia.</span></button>
+<button class="flashcard" onclick="flipCard(this)"><span class="front">Objektová štruktúra</span><span class="back">Štruktúra podľa produktu, zákazníka, územia alebo iného objektu.</span></button>
+<button class="flashcard" onclick="flipCard(this)"><span class="front">Maticová štruktúra</span><span class="back">Kombinácia funkčných a projektových väzieb, riziko kompetenčných konfliktov.</span></button>
+<button class="flashcard" onclick="flipCard(this)"><span class="front">Centralizácia</span><span class="back">Právomoc je sústredená na vyšších stupňoch.</span></button>
+<button class="flashcard" onclick="flipCard(this)"><span class="front">Decentralizácia</span><span class="back">Právomoc sa presúva na nižšie stupne.</span></button>
+<button class="flashcard" onclick="flipCard(this)"><span class="front">SBU</span><span class="back">Strategická podnikateľská jednotka.</span></button>
+<button class="flashcard" onclick="flipCard(this)"><span class="front">Rozhodovanie</span><span class="back">Výber optimálnej a realizovateľnej alternatívy.</span></button>
+<button class="flashcard" onclick="flipCard(this)"><span class="front">Kritériá rozhodovania</span><span class="back">Hľadiská na posúdenie stupňa splnenia cieľov.</span></button>
+<button class="flashcard" onclick="flipCard(this)"><span class="front">Riadenie ľudských zdrojov</span><span class="back">Práca s ľuďmi: nábor, výber, vzdelávanie, hodnotenie, motivácia.</span></button>
+<button class="flashcard" onclick="flipCard(this)"><span class="front">Autorita</span><span class="back">Vážnosť, dôvera, vplyv, uznanie a rešpekt vedúceho.</span></button>
+<button class="flashcard" onclick="flipCard(this)"><span class="front">Autokratický štýl</span><span class="back">Vedúci vydáva príkazy.</span></button>
+<button class="flashcard" onclick="flipCard(this)"><span class="front">Demokratický štýl</span><span class="back">Vedúci má otvorený a konzultatívny prístup.</span></button>
+<button class="flashcard" onclick="flipCard(this)"><span class="front">Liberálny štýl</span><span class="back">Vedúci dáva veľkú voľnosť kolektívu.</span></button>
+<button class="flashcard" onclick="flipCard(this)"><span class="front">Manažérska mriežka 9,9</span><span class="back">Tímový/efektívny typ: vysoký záujem o ľudí aj výrobu.</span></button>
+<button class="flashcard" onclick="flipCard(this)"><span class="front">Konvergentný problém</span><span class="back">Postup riešenia je známy.</span></button>
+<button class="flashcard" onclick="flipCard(this)"><span class="front">Divergentný problém</span><span class="back">Treba nájsť originálny postup aj riešenie.</span></button>
+<button class="flashcard" onclick="flipCard(this)"><span class="front">Konflikt</span><span class="back">Rozdiel medzi štruktúrou a činnosťou.</span></button>
+<button class="flashcard" onclick="flipCard(this)"><span class="front">Delegovanie</span><span class="back">Poverenie inej osoby úlohou alebo zastupovaním.</span></button>
+<button class="flashcard" onclick="flipCard(this)"><span class="front">Paretovo pravidlo</span><span class="back">Princíp 80:20.</span></button>
+<button class="flashcard" onclick="flipCard(this)"><span class="front">Eisenhowerov princíp</span><span class="back">Delenie úloh podľa dôležitosti a naliehavosti.</span></button>
+<button class="flashcard" onclick="flipCard(this)"><span class="front">Komunikácia</span><span class="back">Proces výmeny informácií na dosiahnutie súčinnosti a dorozumenia.</span></button>
+<button class="flashcard" onclick="flipCard(this)"><span class="front">Maslowova teória</span><span class="back">Hierarchia potrieb: fyziologické, bezpečie, sociálne, uznanie, sebarealizácia.</span></button>
+<button class="flashcard" onclick="flipCard(this)"><span class="front">Herzbergova teória</span><span class="back">Motivátory a hygienické faktory.</span></button>
+<button class="flashcard" onclick="flipCard(this)"><span class="front">McClellandova teória</span><span class="back">Potreba moci, spolupatričnosti a úspechu.</span></button>
+<button class="flashcard" onclick="flipCard(this)"><span class="front">Preventívna kontrola</span><span class="back">Kontrola vstupov pred procesom.</span></button>
+<button class="flashcard" onclick="flipCard(this)"><span class="front">Priebežná kontrola</span><span class="back">Kontrola počas procesu.</span></button>
+<button class="flashcard" onclick="flipCard(this)"><span class="front">Následná kontrola</span><span class="back">Kontrola výsledku procesu.</span></button></div>
+      </section>
+
+      <section class="panel" id="test">
+        <h2>Testové otázky</h2>
+        <p class="summary">Vyber odpoveď. Po kliknutí sa zobrazí, či je správna.</p>
+        <div class="hero-actions" style="margin:0 0 18px">
+          <button class="btn" style="background:var(--accent);color:white" onclick="resetQuiz()">Reset testu</button>
+          <button class="btn" style="background:#f2f4f7;color:#344054" onclick="showAllAnswers()">Ukázať správne odpovede</button>
+        </div>
+        <div class="quiz-grid">
+      <div class="quiz-card" data-answer="0">
+        <h4>1. Manažment sa v učive uvádza v troch základných významoch ako:</h4>
+        <div class="options"><button onclick="checkAnswer(this,0,0)">A) proces, profesia, vedná disciplína</button>
+<button onclick="checkAnswer(this,0,1)">B) výroba, marketing, financie</button>
+<button onclick="checkAnswer(this,0,2)">C) plán, program, pravidlo</button>
+<button onclick="checkAnswer(this,0,3)">D) technika, obchod, účtovníctvo</button></div>
+        <p class="feedback" aria-live="polite"></p>
+        <details><summary>Vysvetlenie</summary><p>Tri významy sú proces, profesia a vedná disciplína.</p></details>
+      </div>
+    
+
+      <div class="quiz-card" data-answer="1">
+        <h4>2. Taylorizmus patrí do:</h4>
+        <div class="options"><button onclick="checkAnswer(this,1,0)">A) behavioristickej teórie</button>
+<button onclick="checkAnswer(this,1,1)">B) tradičnej/klasickej teórie</button>
+<button onclick="checkAnswer(this,1,2)">C) procesných teórií motivácie</button>
+<button onclick="checkAnswer(this,1,3)">D) teórie diverzity</button></div>
+        <p class="feedback" aria-live="polite"></p>
+        <details><summary>Vysvetlenie</summary><p>Taylorizmus je vedecké riadenie v klasickej teórii manažmentu.</p></details>
+      </div>
+    
+
+      <div class="quiz-card" data-answer="1">
+        <h4>3. Ktorá možnosť obsahuje 5 základných manažérskych funkcií?</h4>
+        <div class="options"><button onclick="checkAnswer(this,2,0)">A) nábor, výber, adaptácia, hodnotenie, mzda</button>
+<button onclick="checkAnswer(this,2,1)">B) plánovanie, organizovanie, prikazovanie, koordinácia, kontrola</button>
+<button onclick="checkAnswer(this,2,2)">C) monitor, hovorca, alokátor, vodca, spojka</button>
+<button onclick="checkAnswer(this,2,3)">D) poslanie, stratégia, taktika, politika, norma</button></div>
+        <p class="feedback" aria-live="polite"></p>
+        <details><summary>Vysvetlenie</summary><p>V texte sú uvedené funkcie: plánovanie, organizovanie, prikazovanie, koordinácia, kontrola.</p></details>
+      </div>
+    
+
+      <div class="quiz-card" data-answer="1">
+        <h4>4. Vrcholoví manažéri predstavujú:</h4>
+        <div class="options"><button onclick="checkAnswer(this,3,0)">A) vykonávajúci stupeň</button>
+<button onclick="checkAnswer(this,3,1)">B) strategický stupeň</button>
+<button onclick="checkAnswer(this,3,2)">C) iba poradenský útvar</button>
+<button onclick="checkAnswer(this,3,3)">D) dočasnú štruktúru</button></div>
+        <p class="feedback" aria-live="polite"></p>
+        <details><summary>Vysvetlenie</summary><p>Top manažéri sú strategický stupeň organizácie.</p></details>
+      </div>
+    
+
+      <div class="quiz-card" data-answer="1">
+        <h4>5. Schopnosť manažéra rozpoznať problém podľa symptómov je schopnosť:</h4>
+        <div class="options"><button onclick="checkAnswer(this,4,0)">A) interpersonálna</button>
+<button onclick="checkAnswer(this,4,1)">B) diagnostická</button>
+<button onclick="checkAnswer(this,4,2)">C) odborná</button>
+<button onclick="checkAnswer(this,4,3)">D) formálna</button></div>
+        <p class="feedback" aria-live="polite"></p>
+        <details><summary>Vysvetlenie</summary><p>Diagnostické schopnosti znamenajú diagnostikovať problém podľa symptómov.</p></details>
+      </div>
+    
+
+      <div class="quiz-card" data-answer="1">
+        <h4>6. Manažér ako monitor patrí medzi roly:</h4>
+        <div class="options"><button onclick="checkAnswer(this,5,0)">A) interpersonálne</button>
+<button onclick="checkAnswer(this,5,1)">B) informačné</button>
+<button onclick="checkAnswer(this,5,2)">C) rozhodovacie</button>
+<button onclick="checkAnswer(this,5,3)">D) kontrolné</button></div>
+        <p class="feedback" aria-live="polite"></p>
+        <details><summary>Vysvetlenie</summary><p>Monitor je informačná rola.</p></details>
+      </div>
+    
+
+      <div class="quiz-card" data-answer="2">
+        <h4>7. Ktorá skratka označuje vlastnosti správne stanoveného cieľa?</h4>
+        <div class="options"><button onclick="checkAnswer(this,6,0)">A) SWOT</button>
+<button onclick="checkAnswer(this,6,1)">B) SBU</button>
+<button onclick="checkAnswer(this,6,2)">C) SMART</button>
+<button onclick="checkAnswer(this,6,3)">D) OSCAR</button></div>
+        <p class="feedback" aria-live="polite"></p>
+        <details><summary>Vysvetlenie</summary><p>SMART: Specific, Measurable, Acceptable, Realistic, Time specific.</p></details>
+      </div>
+    
+
+      <div class="quiz-card" data-answer="1">
+        <h4>8. Strednodobé plány sú podľa učiva na obdobie:</h4>
+        <div class="options"><button onclick="checkAnswer(this,7,0)">A) 1 rok</button>
+<button onclick="checkAnswer(this,7,1)">B) 3-5 rokov</button>
+<button onclick="checkAnswer(this,7,2)">C) viac ako 5 rokov</button>
+<button onclick="checkAnswer(this,7,3)">D) iba 1 mesiac</button></div>
+        <p class="feedback" aria-live="polite"></p>
+        <details><summary>Vysvetlenie</summary><p>Strednodobé plány sú 3-5 rokov.</p></details>
+      </div>
+    
+
+      <div class="quiz-card" data-answer="2">
+        <h4>9. Operačné plány sa tvoria najmä na:</h4>
+        <div class="options"><button onclick="checkAnswer(this,8,0)">A) vrcholovom stupni</button>
+<button onclick="checkAnswer(this,8,1)">B) strednom stupni</button>
+<button onclick="checkAnswer(this,8,2)">C) najnižšom stupni</button>
+<button onclick="checkAnswer(this,8,3)">D) mimo organizácie</button></div>
+        <p class="feedback" aria-live="polite"></p>
+        <details><summary>Vysvetlenie</summary><p>Operačné plány patria na najnižší stupeň riadenia.</p></details>
+      </div>
+    
+
+      <div class="quiz-card" data-answer="0">
+        <h4>10. Vertikálna diferenciácia činností vytvára:</h4>
+        <div class="options"><button onclick="checkAnswer(this,9,0)">A) hierarchiu a stupne riadenia</button>
+<button onclick="checkAnswer(this,9,1)">B) reklamnú stratégiu</button>
+<button onclick="checkAnswer(this,9,2)">C) mzdovú tabuľku</button>
+<button onclick="checkAnswer(this,9,3)">D) iba neformálne vzťahy</button></div>
+        <p class="feedback" aria-live="polite"></p>
+        <details><summary>Vysvetlenie</summary><p>Vertikálna diferenciácia je vertikálna deľba práce a vytvára hierarchiu.</p></details>
+      </div>
+    
+
+      <div class="quiz-card" data-answer="1">
+        <h4>11. OSCAR znamená:</h4>
+        <div class="options"><button onclick="checkAnswer(this,10,0)">A) objekt, subjekt, cieľ, analýza, regulácia</button>
+<button onclick="checkAnswer(this,10,1)">B) Objectives, Specialization, Coordination, Authority, Responsibility</button>
+<button onclick="checkAnswer(this,10,2)">C) organizácia, systém, kontrola, audit, riziko</button>
+<button onclick="checkAnswer(this,10,3)">D) operácie, služby, kapitál, aktivita, reakcia</button></div>
+        <p class="feedback" aria-live="polite"></p>
+        <details><summary>Vysvetlenie</summary><p>OSCAR = ciele, špecializácia, koordinácia, právomoc, zodpovednosť.</p></details>
+      </div>
+    
+
+      <div class="quiz-card" data-answer="1">
+        <h4>12. Funkcionálna organizačná štruktúra má ako výhodu:</h4>
+        <div class="options"><button onclick="checkAnswer(this,11,0)">A) nižšiu špecializáciu</button>
+<button onclick="checkAnswer(this,11,1)">B) vysokú úroveň špecializácie</button>
+<button onclick="checkAnswer(this,11,2)">C) kompetenčné konflikty</button>
+<button onclick="checkAnswer(this,11,3)">D) neexistenciu pravidiel</button></div>
+        <p class="feedback" aria-live="polite"></p>
+        <details><summary>Vysvetlenie</summary><p>Medzi výhody patrí vysoká úroveň špecializácie.</p></details>
+      </div>
+    
+
+      <div class="quiz-card" data-answer="0">
+        <h4>13. Maticová štruktúra môže mať nevýhodu:</h4>
+        <div class="options"><button onclick="checkAnswer(this,12,0)">A) možnosť kompetenčných konfliktov</button>
+<button onclick="checkAnswer(this,12,1)">B) žiadnu koordináciu projektov</button>
+<button onclick="checkAnswer(this,12,2)">C) iba jeden stupeň riadenia</button>
+<button onclick="checkAnswer(this,12,3)">D) zákaz delegovania</button></div>
+        <p class="feedback" aria-live="polite"></p>
+        <details><summary>Vysvetlenie</summary><p>Pri maticovej štruktúre hrozia kompetenčné konflikty.</p></details>
+      </div>
+    
+
+      <div class="quiz-card" data-answer="1">
+        <h4>14. Centralizácia znamená, že:</h4>
+        <div class="options"><button onclick="checkAnswer(this,13,0)">A) právomoci sú prenesené na najnižší stupeň</button>
+<button onclick="checkAnswer(this,13,1)">B) rozhodovanie je sústredené vyššie</button>
+<button onclick="checkAnswer(this,13,2)">C) neexistujú manažéri</button>
+<button onclick="checkAnswer(this,13,3)">D) všetky útvary sú dočasné</button></div>
+        <p class="feedback" aria-live="polite"></p>
+        <details><summary>Vysvetlenie</summary><p>Centralizovaný typ koncentruje rozhodovanie na vyšších stupňoch.</p></details>
+      </div>
+    
+
+      <div class="quiz-card" data-answer="2">
+        <h4>15. Decentralizácia má ako výhodu:</h4>
+        <div class="options"><button onclick="checkAnswer(this,14,0)">A) vyššiu byrokraciu</button>
+<button onclick="checkAnswer(this,14,1)">B) dlhšie komunikačné cesty</button>
+<button onclick="checkAnswer(this,14,2)">C) odbremeňuje vrcholové vedenie</button>
+<button onclick="checkAnswer(this,14,3)">D) zrušenie iniciatívy pracovníkov</button></div>
+        <p class="feedback" aria-live="polite"></p>
+        <details><summary>Vysvetlenie</summary><p>Decentralizácia odbremeňuje vrcholové vedenie a zvyšuje iniciatívu pracovníkov.</p></details>
+      </div>
+    
+
+      <div class="quiz-card" data-answer="0">
+        <h4>16. SBU musí mať:</h4>
+        <div class="options"><button onclick="checkAnswer(this,15,0)">A) vlastné poslanie a vlastný plán</button>
+<button onclick="checkAnswer(this,15,1)">B) iba jednu osobu</button>
+<button onclick="checkAnswer(this,15,2)">C) iba externých zamestnancov</button>
+<button onclick="checkAnswer(this,15,3)">D) žiadnych konkurentov</button></div>
+        <p class="feedback" aria-live="polite"></p>
+        <details><summary>Vysvetlenie</summary><p>SBU má vlastné poslanie, konkurentov, plán, riadenie zdrojov a vhodnú veľkosť.</p></details>
+      </div>
+    
+
+      <div class="quiz-card" data-answer="1">
+        <h4>17. Rozhodovanie je proces:</h4>
+        <div class="options"><button onclick="checkAnswer(this,16,0)">A) kopírovania pravidiel</button>
+<button onclick="checkAnswer(this,16,1)">B) výberu optimálnej realizovateľnej alternatívy</button>
+<button onclick="checkAnswer(this,16,2)">C) iba kontroly výsledkov</button>
+<button onclick="checkAnswer(this,16,3)">D) personálneho náboru</button></div>
+        <p class="feedback" aria-live="polite"></p>
+        <details><summary>Vysvetlenie</summary><p>Definícia rozhodovania je výber optimálnej a realizovateľnej alternatívy.</p></details>
+      </div>
+    
+
+      <div class="quiz-card" data-answer="3">
+        <h4>18. Ktorý štýl rozhodovania NIE JE uvedený v učive?</h4>
+        <div class="options"><button onclick="checkAnswer(this,17,0)">A) direktívny</button>
+<button onclick="checkAnswer(this,17,1)">B) analytický</button>
+<button onclick="checkAnswer(this,17,2)">C) koncepčný</button>
+<button onclick="checkAnswer(this,17,3)">D) magický</button></div>
+        <p class="feedback" aria-live="polite"></p>
+        <details><summary>Vysvetlenie</summary><p>Uvedené štýly sú direktívny, analytický, koncepčný a behaviorálny.</p></details>
+      </div>
+    
+
+      <div class="quiz-card" data-answer="1">
+        <h4>19. Pracovná zmluva musí obsahovať okrem iného:</h4>
+        <div class="options"><button onclick="checkAnswer(this,18,0)">A) farbu pracovného stola</button>
+<button onclick="checkAnswer(this,18,1)">B) presný názov pracovného miesta</button>
+<button onclick="checkAnswer(this,18,2)">C) počet konkurentov</button>
+<button onclick="checkAnswer(this,18,3)">D) štýl vedenia</button></div>
+        <p class="feedback" aria-live="polite"></p>
+        <details><summary>Vysvetlenie</summary><p>Podstatné náležitosti sú názov miesta, deň nástupu, miesto výkonu práce, výška platu.</p></details>
+      </div>
+    
+
+      <div class="quiz-card" data-answer="0">
+        <h4>20. Ovplyvňovanie zahŕňa:</h4>
+        <div class="options"><button onclick="checkAnswer(this,19,0)">A) vedenie, motivovanie, komunikáciu</button>
+<button onclick="checkAnswer(this,19,1)">B) iba kontrolu nákladov</button>
+<button onclick="checkAnswer(this,19,2)">C) iba účtovníctvo</button>
+<button onclick="checkAnswer(this,19,3)">D) len výber zamestnancov</button></div>
+        <p class="feedback" aria-live="polite"></p>
+        <details><summary>Vysvetlenie</summary><p>V učive je ovplyvňovanie: vlastné vedenie, motivovanie, komunikácia.</p></details>
+      </div>
+    
+
+      <div class="quiz-card" data-answer="1">
+        <h4>21. Autorita odborná vyplýva najmä z:</h4>
+        <div class="options"><button onclick="checkAnswer(this,20,0)">A) funkcie v organizačnej schéme</button>
+<button onclick="checkAnswer(this,20,1)">B) odbornosti a znalostí</button>
+<button onclick="checkAnswer(this,20,2)">C) náhodného výberu</button>
+<button onclick="checkAnswer(this,20,3)">D) počtu porád</button></div>
+        <p class="feedback" aria-live="polite"></p>
+        <details><summary>Vysvetlenie</summary><p>Odborná autorita je založená na odborných schopnostiach a znalostiach.</p></details>
+      </div>
+    
+
+      <div class="quiz-card" data-answer="0">
+        <h4>22. Autokratický štýl vedenia znamená, že vedúci:</h4>
+        <div class="options"><button onclick="checkAnswer(this,21,0)">A) vydáva príkazy</button>
+<button onclick="checkAnswer(this,21,1)">B) nikdy nerozhoduje</button>
+<button onclick="checkAnswer(this,21,2)">C) všetko deleguje bez kontroly</button>
+<button onclick="checkAnswer(this,21,3)">D) nekomunikuje vôbec</button></div>
+        <p class="feedback" aria-live="polite"></p>
+        <details><summary>Vysvetlenie</summary><p>Autokratický vedúci vydáva príkazy.</p></details>
+      </div>
+    
+
+      <div class="quiz-card" data-answer="1">
+        <h4>23. V manažérskej mriežke typ 9,9 znamená:</h4>
+        <div class="options"><button onclick="checkAnswer(this,22,0)">A) nízky záujem o ľudí aj výrobu</button>
+<button onclick="checkAnswer(this,22,1)">B) maximálny záujem o ľudí aj výrobu</button>
+<button onclick="checkAnswer(this,22,2)">C) iba záujem o výrobu</button>
+<button onclick="checkAnswer(this,22,3)">D) iba sociálny typ</button></div>
+        <p class="feedback" aria-live="polite"></p>
+        <details><summary>Vysvetlenie</summary><p>Tímový/efektívny typ 9,9 má maximálny záujem o ľudí a výrobu.</p></details>
+      </div>
+    
+
+      <div class="quiz-card" data-answer="0">
+        <h4>24. Konvergentný problém je taký, pri ktorom:</h4>
+        <div class="options"><button onclick="checkAnswer(this,23,0)">A) postup je v zásade známy</button>
+<button onclick="checkAnswer(this,23,1)">B) treba vždy originálne riešenie</button>
+<button onclick="checkAnswer(this,23,2)">C) nikdy neexistuje riešenie</button>
+<button onclick="checkAnswer(this,23,3)">D) riešia sa iba emócie</button></div>
+        <p class="feedback" aria-live="polite"></p>
+        <details><summary>Vysvetlenie</summary><p>Konvergentné problémy majú známy postup, ktorý treba správne aplikovať.</p></details>
+      </div>
+    
+
+      <div class="quiz-card" data-answer="2">
+        <h4>25. Ak konflikty existujú a riešia sa, vývoj skupiny smeruje k:</h4>
+        <div class="options"><button onclick="checkAnswer(this,24,0)">A) stagnácii</button>
+<button onclick="checkAnswer(this,24,1)">B) revolúcii</button>
+<button onclick="checkAnswer(this,24,2)">C) evolúcii</button>
+<button onclick="checkAnswer(this,24,3)">D) zániku kontroly</button></div>
+        <p class="feedback" aria-live="polite"></p>
+        <details><summary>Vysvetlenie</summary><p>Konflikty existujú a riešia sa = evolúcia.</p></details>
+      </div>
+    
+
+      <div class="quiz-card" data-answer="2">
+        <h4>26. Delegovanie NIE JE:</h4>
+        <div class="options"><button onclick="checkAnswer(this,25,0)">A) prenášanie úloh</button>
+<button onclick="checkAnswer(this,25,1)">B) učenie podriadených</button>
+<button onclick="checkAnswer(this,25,2)">C) zbavenie sa zodpovednosti</button>
+<button onclick="checkAnswer(this,25,3)">D) zvýšenie spokojnosti zamestnancov</button></div>
+        <p class="feedback" aria-live="polite"></p>
+        <details><summary>Vysvetlenie</summary><p>Delegovanie nesmie byť zbavenie sa zodpovednosti.</p></details>
+      </div>
+    
+
+      <div class="quiz-card" data-answer="1">
+        <h4>27. Paretovo pravidlo je založené na pomere:</h4>
+        <div class="options"><button onclick="checkAnswer(this,26,0)">A) 50:50</button>
+<button onclick="checkAnswer(this,26,1)">B) 80:20</button>
+<button onclick="checkAnswer(this,26,2)">C) 20:80 vždy opačne</button>
+<button onclick="checkAnswer(this,26,3)">D) 10:10</button></div>
+        <p class="feedback" aria-live="polite"></p>
+        <details><summary>Vysvetlenie</summary><p>Paretovo pravidlo je pomer 80:20.</p></details>
+      </div>
+    
+
+      <div class="quiz-card" data-answer="0">
+        <h4>28. Eisenhowerov princíp delí úlohy podľa:</h4>
+        <div class="options"><button onclick="checkAnswer(this,27,0)">A) dôležitosti a naliehavosti</button>
+<button onclick="checkAnswer(this,27,1)">B) platu a počtu zamestnancov</button>
+<button onclick="checkAnswer(this,27,2)">C) výroby a odbytu</button>
+<button onclick="checkAnswer(this,27,3)">D) formálnosti a neformálnosti</button></div>
+        <p class="feedback" aria-live="polite"></p>
+        <details><summary>Vysvetlenie</summary><p>Eisenhower: dôležité/nedôležité a naliehavé/nenaliehavé.</p></details>
+      </div>
+    
+
+      <div class="quiz-card" data-answer="0">
+        <h4>29. Komunikácia vedúceho môže prebiehať:</h4>
+        <div class="options"><button onclick="checkAnswer(this,28,0)">A) písomne, telefonicky, poradou, individuálnym rozhovorom</button>
+<button onclick="checkAnswer(this,28,1)">B) iba e-mailom</button>
+<button onclick="checkAnswer(this,28,2)">C) iba príkazom</button>
+<button onclick="checkAnswer(this,28,3)">D) bez výmeny informácií</button></div>
+        <p class="feedback" aria-live="polite"></p>
+        <details><summary>Vysvetlenie</summary><p>Toto sú štyri základné metódy komunikácie vedúceho pracovníka.</p></details>
+      </div>
+    
+
+      <div class="quiz-card" data-answer="2">
+        <h4>30. Maslowova teória začína potrebami:</h4>
+        <div class="options"><button onclick="checkAnswer(this,29,0)">A) sebarealizácie</button>
+<button onclick="checkAnswer(this,29,1)">B) uznania</button>
+<button onclick="checkAnswer(this,29,2)">C) fyziologickými</button>
+<button onclick="checkAnswer(this,29,3)">D) moci</button></div>
+        <p class="feedback" aria-live="polite"></p>
+        <details><summary>Vysvetlenie</summary><p>Na spodku Maslowovej hierarchie sú fyziologické potreby.</p></details>
+      </div>
+    
+
+      <div class="quiz-card" data-answer="1">
+        <h4>31. Herzbergova teória rozlišuje:</h4>
+        <div class="options"><button onclick="checkAnswer(this,30,0)">A) centralizáciu a decentralizáciu</button>
+<button onclick="checkAnswer(this,30,1)">B) motivátory a hygienické faktory</button>
+<button onclick="checkAnswer(this,30,2)">C) formálne a neformálne vzťahy</button>
+<button onclick="checkAnswer(this,30,3)">D) A a B úlohy</button></div>
+        <p class="feedback" aria-live="polite"></p>
+        <details><summary>Vysvetlenie</summary><p>Herzbergova dvojfaktorová teória: motivátory + hygienické faktory.</p></details>
+      </div>
+    
+
+      <div class="quiz-card" data-answer="0">
+        <h4>32. McClellandova teória obsahuje potrebu:</h4>
+        <div class="options"><button onclick="checkAnswer(this,31,0)">A) moci, spolupatričnosti, úspechu</button>
+<button onclick="checkAnswer(this,31,1)">B) bezpečia, jedla, spánku</button>
+<button onclick="checkAnswer(this,31,2)">C) kontroly, auditu, normy</button>
+<button onclick="checkAnswer(this,31,3)">D) štruktúry, stratégie, kultúry</button></div>
+        <p class="feedback" aria-live="polite"></p>
+        <details><summary>Vysvetlenie</summary><p>McClelland: moc, spolupatričnosť, úspech.</p></details>
+      </div>
+    
+
+      <div class="quiz-card" data-answer="1">
+        <h4>33. Teória X je podľa učiva:</h4>
+        <div class="options"><button onclick="checkAnswer(this,32,0)">A) dynamická a pružná</button>
+<button onclick="checkAnswer(this,32,1)">B) pesimistická, statická a strnulá</button>
+<button onclick="checkAnswer(this,32,2)">C) iba motivačná tabuľka</button>
+<button onclick="checkAnswer(this,32,3)">D) typ organizačnej štruktúry</button></div>
+        <p class="feedback" aria-live="polite"></p>
+        <details><summary>Vysvetlenie</summary><p>Teória X je pesimistická, statická a strnulá.</p></details>
+      </div>
+    
+
+      <div class="quiz-card" data-answer="1">
+        <h4>34. Preventívna kontrola je zameraná na:</h4>
+        <div class="options"><button onclick="checkAnswer(this,33,0)">A) výsledok procesu</button>
+<button onclick="checkAnswer(this,33,1)">B) kontrolu vstupov</button>
+<button onclick="checkAnswer(this,33,2)">C) náhodné rozhodovanie</button>
+<button onclick="checkAnswer(this,33,3)">D) odstránenie všetkých plánov</button></div>
+        <p class="feedback" aria-live="polite"></p>
+        <details><summary>Vysvetlenie</summary><p>Preventívna kontrola kontroluje vstupy pred procesom.</p></details>
+      </div>
+    
+
+      <div class="quiz-card" data-answer="0">
+        <h4>35. Výstupné informácie kontroly určujú:</h4>
+        <div class="options"><button onclick="checkAnswer(this,34,0)">A) ako budú výsledky kontroly spracované a prezentované</button>
+<button onclick="checkAnswer(this,34,1)">B) iba počet manažérov</button>
+<button onclick="checkAnswer(this,34,2)">C) iba nábor zamestnancov</button>
+<button onclick="checkAnswer(this,34,3)">D) štýl vedenia</button></div>
+        <p class="feedback" aria-live="polite"></p>
+        <details><summary>Vysvetlenie</summary><p>Výstupné informácie hovoria, ako sa výsledky spracujú a prezentujú.</p></details>
+      </div>
+    </div>
+      </section>
+
+      <section class="panel" id="otvorene">
+        <h2>Otvorené otázky na precvičenie</h2>
+        <ol class="open-list"><li>Definujte manažment podľa Koontza vlastnými slovami.</li>
+<li>Vysvetlite rozdiel medzi manažmentom ako procesom a manažmentom ako profesiou.</li>
+<li>Porovnajte klasickú a behavioristickú teóriu manažmentu.</li>
+<li>Vymenujte a vysvetlite 5 základných manažérskych funkcií.</li>
+<li>Vysvetlite rozdiel medzi top manažérom, manažérom strednej úrovne a prvostupňovým manažérom.</li>
+<li>Uveďte príklad interpersonálnej, informačnej a rozhodovacej roly manažéra.</li>
+<li>Popíšte postup pri plánovaní.</li>
+<li>Vysvetlite zásadu SMART na vlastnom príklade.</li>
+<li>Rozdeľte plány podľa časového horizontu a hierarchickej úrovne.</li>
+<li>Čo je poslaním organizovania?</li>
+<li>Vysvetlite rozdiel medzi vertikálnou a horizontálnou diferenciáciou.</li>
+<li>Čo znamená OSCAR v organizačnej štruktúre?</li>
+<li>Porovnajte výhody a nevýhody funkcionálnej a objektovej štruktúry.</li>
+<li>Vysvetlite rozdiel medzi líniovým a štábnym útvarom.</li>
+<li>Porovnajte širokú a vysokú organizačnú štruktúru.</li>
+<li>Porovnajte centralizáciu a decentralizáciu.</li>
+<li>Vymenujte kritériá SBU.</li>
+<li>Popíšte fázy rozhodovacieho procesu.</li>
+<li>Vysvetlite pojmy subjekt, objekt, variant a kritérium rozhodovania.</li>
+<li>Vymenujte základné funkcie riadenia ľudských zdrojov.</li>
+<li>Aké sú podstatné náležitosti pracovnej zmluvy?</li>
+<li>Vysvetlite formálnu, odbornú a neformálnu autoritu.</li>
+<li>Porovnajte autokratický, demokratický a liberálny štýl vedenia.</li>
+<li>Vysvetlite systém 4S Rensisa Likerta.</li>
+<li>Vysvetlite manažérsku mriežku a typ 9,9.</li>
+<li>Popíšte vzťahové správanie v tíme.</li>
+<li>Vysvetlite rozdiel medzi konvergentnými a divergentnými problémami.</li>
+<li>Popíšte mriežku schopností a postojov jednotlivca.</li>
+<li>Vymenujte príčiny konfliktov v organizácii.</li>
+<li>Vymenujte metódy riešenia konfliktu.</li>
+<li>Čo je delegovanie a čo delegovanie nie je?</li>
+<li>Vysvetlite Paretovo pravidlo, Eisenhowerov princíp a ABC analýzu.</li>
+<li>Vymenujte druhy komunikácie v organizácii.</li>
+<li>Porovnajte Maslowovu, Alderferovu, Herzbergovu a McClellandovu teóriu.</li>
+<li>Vysvetlite rozdiel medzi teóriami potrieb a procesnými motivačnými teóriami.</li>
+<li>Rozdeľte kontrolu podľa etapy procesu.</li>
+<li>Čo musí byť stanovené pri každej kontrole?</li></ol>
+      </section>
+
+      <p class="footer">Spracované ako študijná pomôcka podľa dodaného súboru „Manažment (2).pdf“. Pri učení si nechaj pôvodné formulácie pojmov v slovenčine.</p>
+    </main>
+  </div>
+  <script>
+    const quizData = [{"answer": 0}, {"answer": 1}, {"answer": 1}, {"answer": 1}, {"answer": 1}, {"answer": 1}, {"answer": 2}, {"answer": 1}, {"answer": 2}, {"answer": 0}, {"answer": 1}, {"answer": 1}, {"answer": 0}, {"answer": 1}, {"answer": 2}, {"answer": 0}, {"answer": 1}, {"answer": 3}, {"answer": 1}, {"answer": 0}, {"answer": 1}, {"answer": 0}, {"answer": 1}, {"answer": 0}, {"answer": 2}, {"answer": 2}, {"answer": 1}, {"answer": 0}, {"answer": 0}, {"answer": 2}, {"answer": 1}, {"answer": 0}, {"answer": 1}, {"answer": 1}, {"answer": 0}];
+    function flipCard(btn) { btn.classList.toggle('flipped'); }
+    function checkAnswer(button, qIndex, optIndex) {
+      const card = button.closest('.quiz-card');
+      const buttons = card.querySelectorAll('.options button');
+      buttons.forEach(b => b.classList.remove('correct','wrong'));
+      const answer = quizData[qIndex].answer;
+      if (optIndex === answer) {
+        button.classList.add('correct');
+        card.querySelector('.feedback').textContent = 'Správne.';
+        card.querySelector('.feedback').style.color = 'var(--ok)';
+      } else {
+        button.classList.add('wrong');
+        buttons[answer].classList.add('correct');
+        card.querySelector('.feedback').textContent = 'Nesprávne. Správna odpoveď je zvýraznená zelenou.';
+        card.querySelector('.feedback').style.color = 'var(--bad)';
+      }
+    }
+    function resetQuiz() {
+      document.querySelectorAll('.quiz-card').forEach(card => {
+        card.querySelectorAll('.options button').forEach(b => b.classList.remove('correct','wrong'));
+        card.querySelector('.feedback').textContent = '';
+      });
+      window.location.hash = 'test';
+    }
+    function showAllAnswers() {
+      document.querySelectorAll('.quiz-card').forEach((card, i) => {
+        const buttons = card.querySelectorAll('.options button');
+        buttons.forEach(b => b.classList.remove('wrong'));
+        buttons[quizData[i].answer].classList.add('correct');
+        card.querySelector('.feedback').textContent = 'Správna odpoveď je označená zelenou.';
+        card.querySelector('.feedback').style.color = 'var(--ok)';
+      });
+    }
+    function filterContent() {
+      const q = document.getElementById('search').value.trim().toLowerCase();
+      document.querySelectorAll('.study-section').forEach(sec => {
+        const text = sec.innerText.toLowerCase();
+        sec.classList.toggle('hidden', q && !text.includes(q));
+      });
+      document.querySelectorAll('.flashcard').forEach(card => {
+        const text = card.innerText.toLowerCase();
+        card.classList.toggle('hidden', q && !text.includes(q));
+      });
+    }
+  </script>
+</body>
+</html>
